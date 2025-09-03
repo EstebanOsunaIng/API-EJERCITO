@@ -1,0 +1,325 @@
+        :root {
+            --military-primary: #1a2b1a;
+            --military-secondary: #2d4a2d;
+            --military-accent: #4a6741;
+            --military-gold: #d4af37;
+            --military-silver: #c0c0c0;
+            --military-red: #8b0000;
+            --military-green-light: #6b8e23;
+            --background-dark: #0f1419;
+            --background-card: #1e2329;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b3b8;
+            --border-color: #30363d;
+            --success: #00ff41;
+            --warning: #ffab00;
+            --error: #ff4444;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--background-dark) 0%, var(--military-primary) 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+            color: var(--text-primary);
+        }
+        
+        .container {
+            max-width: 1200px;
+        }
+        
+        .card {
+            background-color: var(--background-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--military-secondary) 0%, var(--military-accent) 100%);
+            color: var(--text-primary);
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .record-card {
+            background-color: var(--background-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .record-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+            border-color: var(--military-gold);
+        }
+        
+        .record-header {
+            background: linear-gradient(135deg, var(--military-primary) 0%, var(--military-secondary) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .record-header h6 {
+            color: var(--military-gold);
+            margin-bottom: 5px;
+        }
+        
+        .record-header small {
+            color: var(--text-secondary);
+        }
+        
+        .record-body {
+            padding: 20px;
+            background-color: var(--background-card);
+        }
+        
+        .photo-container {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 3px solid var(--military-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--military-primary);
+        }
+        
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .no-photo {
+            color: var(--military-silver);
+            font-size: 40px;
+        }
+        
+        .info-row {
+            margin-bottom: 10px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: var(--military-gold);
+            min-width: 120px;
+            display: inline-block;
+        }
+        
+        .info-value {
+            color: var(--text-primary);
+        }
+        
+        .digital-signature {
+            background: linear-gradient(135deg, var(--military-accent) 0%, var(--military-green-light) 100%);
+            border: 1px solid var(--military-gold);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: var(--military-gold);
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-group-actions {
+            gap: 5px;
+        }
+        
+        .btn-outline-primary {
+            border-color: var(--military-gold);
+            color: var(--military-gold);
+            background-color: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--military-gold);
+            color: var(--military-primary);
+            border-color: var(--military-gold);
+        }
+        
+        .btn-outline-danger {
+            border-color: var(--military-red);
+            color: var(--military-red);
+            background-color: transparent;
+        }
+        
+        .btn-outline-danger:hover {
+            background-color: var(--military-red);
+            color: var(--text-primary);
+            border-color: var(--military-red);
+        }
+        
+        .btn-outline-info {
+            border-color: var(--military-silver);
+            color: var(--military-silver);
+            background-color: transparent;
+        }
+        
+        .btn-outline-info:hover {
+            background-color: var(--military-silver);
+            color: var(--military-primary);
+            border-color: var(--military-silver);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state i {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+            color: var(--military-gold);
+        }
+        
+        .back-btn {
+            background: linear-gradient(135deg, var(--military-accent) 0%, var(--military-green-light) 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-2px);
+            color: var(--text-primary);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+        }
+        
+        .search-box .input-group-text {
+            background-color: var(--military-secondary);
+            border-color: var(--border-color);
+            color: var(--military-gold);
+        }
+        
+        .search-box .form-control {
+            background-color: var(--background-card);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        .search-box .form-control:focus {
+            background-color: var(--background-card);
+            border-color: var(--military-gold);
+            color: var(--text-primary);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        .search-box .form-control::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        .stats-row {
+            background: linear-gradient(135deg, var(--military-primary) 0%, var(--military-secondary) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stats-row h5 {
+            color: var(--military-gold);
+            font-weight: bold;
+        }
+        
+        .stats-row small {
+            color: var(--text-secondary);
+        }
+        
+        .modal-content {
+            background-color: var(--background-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, var(--military-secondary) 0%, var(--military-accent) 100%);
+        }
+        
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .btn-secondary {
+            background-color: var(--military-secondary);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--military-accent);
+            border-color: var(--military-gold);
+        }
+        
+        .btn-danger {
+            background-color: var(--military-red);
+            border-color: var(--military-red);
+        }
+        
+        .btn-danger:hover {
+            background-color: #a00000;
+            border-color: #a00000;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--military-accent) 0%, var(--military-green-light) 100%);
+            border: none;
+            color: var(--text-primary);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--military-green-light) 0%, var(--military-accent) 100%);
+            transform: translateY(-1px);
+        }
+        
+        .table-borderless td {
+            color: var(--text-primary);
+            border: none;
+        }
+        
+        .table-borderless td strong {
+            color: var(--military-gold);
+        }
+        
+        .alert-success {
+            background-color: rgba(0, 255, 65, 0.1);
+            border-color: var(--success);
+            color: var(--success);
+        }
+        
+        .alert-warning {
+            background-color: rgba(255, 171, 0, 0.1);
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+        
+        .alert-danger {
+            background-color: rgba(255, 68, 68, 0.1);
+            border-color: var(--error);
+            color: var(--error);
+        }
+        
+        .text-primary {
+            color: var(--military-gold) !important;
+        }
+        
+        .text-muted {
+            color: var(--text-secondary) !important;
+        }

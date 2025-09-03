@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema Integral de Verificación Militar - Ejército Nacional de Colombia{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    {% block styles %}{% endblock %}
+</head>
+<body class="{% block body_class %}military-theme{% endblock %}">
+    <!-- Banner institucional -->
+    
+
+    <!-- Navbar -->
+    {% block navbar %}
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-logo">
+                <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="logo-text">
+                    <span class="logo-main">SIVIM</span>
+                    <span class="logo-sub">Sistema Integral de Verificación Militar</span>
+                </div>
+            </a>
+            
+            <div class="nav-menu" id="nav-menu">
+                {% if session.username %}
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-tachometer-alt"></i></span>
+                        Dashboard
+                    </a>
+                    {% if session.role == 'admin' %}
+                    <a href="{{ url_for('admin_activity_log') }}" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-history"></i></span>
+                        Historial de Seguridad
+                    </a>
+                    {% endif %}
+                    <a href="{{ url_for('logout') }}" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span>
+                        Cerrar Sesión
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-lock"></i></span>
+                        Iniciar Sesión
+                    </a>
+                    <a href="{{ url_for('register') }}" class="nav-link">
+                        <span class="nav-icon"><i class="fas fa-file-signature"></i></span>
+                        Registrarse
+                    </a>
+                {% endif %}
+            </div>
+            
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    {% endblock %}
+
+    <!-- Mensajes Flash -->
+    {% block flash_messages %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <div class="alert-icon">
+                            {% if category == 'success' %}
+                                <i class="fas fa-check-circle"></i>
+                            {% elif category == 'danger' %}
+                                <i class="fas fa-exclamation-circle"></i>
+                            {% elif category == 'warning' %}
+                                <i class="fas fa-exclamation-triangle"></i>
+                            {% else %}
+                                <i class="fas fa-info-circle"></i>
+                            {% endif %}
+                        </div>
+                        <span>{{ message }}</span>
+                        <button class="alert-close" onclick="this.parentElement.remove()">×</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    {% endblock %}
+
+    <!-- Contenido principal -->
+    {% block container_start %}
+    <div class="main-container">
+    {% endblock %}
+        
+        {% block content %}
+        <!-- Sección Hero para la página principal -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Sistema Integral de Verificación Militar</h1>
+                <p class="hero-subtitle">Protección de datos clasificados con encriptación avanzada</p>
+                <div class="hero-buttons">
+                    <a href="{{ url_for('login') }}" class="btn-futuristic btn-primary">
+                        <span><i class="fas fa-lock"></i></span>
+                        Iniciar Sesión
+                    </a>
+                    <a href="{{ url_for('register') }}" class="btn-futuristic">
+                        <span><i class="fas fa-file-signature"></i></span>
+                        Registrarse
+                    </a>
+                </div>
+            </div>
+        </section>
+        {% endblock %}
+        
+    {% block container_end %}
+    </div>
+    {% endblock %}
+
+    <!-- Footer -->
+    {% block footer %}
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <div class="logo-icon"><i class="fas fa-shield-alt"></i></div>
+                    <span>SIVIM</span>
+                </div>
+                <p class="footer-desc">Sistema Integral de Verificación Militar - Ejército Nacional de Colombia</p>
+                <p class="footer-contact">Contacto: soporte@ejercito.mil.co | Tel: +57 601 123 4567</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="#">Manual de Operaciones</a></li>
+                        <li><a href="#">Políticas de Seguridad</a></li>
+                        <li><a href="#">Soporte Técnico</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Términos de Uso</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Protección de Datos</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Ejército Nacional de Colombia. Todos los derechos reservados.</p>
+            <div class="security-indicators">
+                <span class="security-badge"><i class="fas fa-lock"></i> Conexión Segura</span>
+                <span class="security-badge"><i class="fas fa-shield-alt"></i> Datos Encriptados</span>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+
+    <script>
+        // Navigation toggle for mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.getElementById('nav-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                    navToggle.classList.toggle('active');
+                });
+            }
+
+            // Auto-remove flash messages after 5 seconds
+            const flashMessages = document.querySelectorAll('.alert');
+            flashMessages.forEach(function(message) {
+                setTimeout(function() {
+                    if (message.parentElement) {
+                        message.style.opacity = '0';
+                        message.style.transform = 'translateY(-20px)';
+                        setTimeout(function() {
+                            if (message.parentElement) {
+                                message.remove();
+                            }
+                        }, 300);
+                    }
+                }, 5000);
+            });
+
+            // Asegurar que los enlaces no estén bloqueados
+            document.querySelectorAll('.nav-link, .btn-futuristic').forEach(link => {
+                link.addEventListener('click', function(event) {
+                    const href = this.getAttribute('href');
+                    if (href && !href.startsWith('#')) {
+                        window.location.href = href; // Forzar redirección
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

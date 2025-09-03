@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Sistema Integral de Verificación Militar{% endblock %}
+{% block body_class %}military-theme home-page{% endblock %}
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <i class="fas fa-shield-alt"></i>
+            Sistema Integral de Verificación Militar
+        </h1>
+        <p class="hero-subtitle">Ejército Nacional de Colombia</p>
+        <div class="hero-buttons">
+            {% if session.username %}
+                <a href="{{ url_for('dashboard') }}" class="btn-futuristic btn-primary">
+                    <span><i class="fas fa-tachometer-alt"></i></span>
+                    Ir al Dashboard
+                </a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn-futuristic btn-primary">
+                    <span><i class="fas fa-file-signature"></i></span>
+                    Crear Cuenta
+                </a>
+                <a href="{{ url_for('login') }}" class="btn-futuristic btn-secondary">
+                    <span><i class="fas fa-lock"></i></span>
+                    Iniciar Sesión
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

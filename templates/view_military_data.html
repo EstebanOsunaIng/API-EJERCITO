@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIVIM - Expediente Militar</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/view_military.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>SIVIM</h1>
+                        <p>EXPEDIENTE MILITAR CLASIFICADO</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="action-btn" onclick="window.location.href='/dashboard'">
+                    <i class="fas fa-arrow-left"></i> VOLVER AL DASHBOARD
+                </button>
+                <button class="action-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> CERRAR SESIÓN
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container-1">
+        <div class="data-view-container">
+            <div class="data-header">
+                <h2><i class="fas fa-file-shield"></i> EXPEDIENTE MILITAR ENCRIPTADO</h2>
+                <div class="classification-badge">
+                    <i class="fas fa-lock"></i> CLASIFICADO
+                </div>
+            </div>
+            
+            <div class="data-grid">
+                <div class="data-section">
+                    <h3><i class="fas fa-user-tie"></i> INFORMACIÓN PERSONAL</h3>
+                    <div class="data-field">
+                        <label>Nombre Completo:</label>
+                        <span>{{ data.full_name or 'No especificado' }}</span>
+                    </div>
+                    <div class="data-field">
+                        <label>ID Militar:</label>
+                        <span>{{ data.military_id or 'No especificado' }}</span>
+                    </div>
+                    <div class="data-field">
+                        <label>Rango:</label>
+                        <span>{{ data.rank or 'No especificado' }}</span>
+                    </div>
+                </div>
+                
+                <div class="data-section">
+                    <h3><i class="fas fa-building"></i> ASIGNACIÓN MILITAR</h3>
+                    <div class="data-field">
+                        <label>Unidad:</label>
+                        <span>{{ data.unit or 'No especificado' }}</span>
+                    </div>
+                    <div class="data-field">
+                        <label>Área de Visita:</label>
+                        <span>{{ data.visit_area or 'No especificado' }}</span>
+                    </div>
+                    <div class="data-field">
+                        <label>Fecha/Hora de Ingreso:</label>
+                        <span>{{ data.entry_datetime or 'No especificado' }}</span>
+                    </div>
+                </div>
+                
+                <div class="data-section full-width">
+                    <h3><i class="fas fa-clipboard-list"></i> PROPÓSITO DEL INGRESO</h3>
+                    <div class="data-field">
+                        <span class="purpose-text">{{ data.purpose or 'No especificado' }}</span>
+                    </div>
+                </div>
+                
+                {% if data.digital_signature %}
+                <div class="data-section">
+                    <h3><i class="fas fa-signature"></i> AUTENTICACIÓN</h3>
+                    <div class="data-field">
+                        <label>Firma Digital:</label>
+                        <span class="signature-code">{{ data.digital_signature }}</span>
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if data.photo_data %}
+                <div class="data-section">
+                    <h3><i class="fas fa-camera"></i> FOTOGRAFÍA OFICIAL</h3>
+                    <div class="photo-container">
+                        <img src="data:image/jpeg;base64,{{ data.photo_data }}" 
+                             alt="Fotografía Militar" class="military-photo">
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="data-section">
+                    <h3><i class="fas fa-clock"></i> METADATOS</h3>
+                    <div class="data-field">
+                        <label>Fecha de Registro:</label>
+                        <span>{{ data.created_at or 'No disponible' }}</span>
+                    </div>
+                    <div class="data-field">
+                        <label>Estado de Encriptación:</label>
+                        <span class="encryption-status">
+                            <i class="fas fa-shield-check"></i> ENCRIPTADO NIVEL-5
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CORREGIDO: Botones con las funciones correctas -->
+            <div class="data-actions">
+                <button class="action-btn" onclick="openEditModal()">
+                    <i class="fas fa-edit"></i> ACTUALIZAR DATOS
+                </button>
+                <button class="action-btn secondary" onclick="printExpediente()">
+                    <i class="fas fa-print"></i> IMPRIMIR EXPEDIENTE
+                </button>
+                <button class="action-btn danger" onclick="confirmDelete({{ data.id }})">
+                    <i class="fas fa-trash"></i> ELIMINAR REGISTRO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AGREGADO: Modal para editar datos -->
+    <div id="editModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> ACTUALIZAR EXPEDIENTE MILITAR</h2>
+                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            
+            <form id="editMilitaryForm" method="POST" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="edit_full_name">
+                            <i class="fas fa-user"></i> Nombre Completo *
+                        </label>
+                        <input type="text" id="edit_full_name" name="full_name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit_military_id">
+                            <i class="fas fa-id-badge"></i> ID Militar *
+                        </label>
+                        <input type="text" id="edit_military_id" name="military_id" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit_rank">
+                            <i class="fas fa-star"></i> Rango *
+                        </label>
+                        <select id="edit_rank" name="rank" required>
+                            <option value="">Seleccionar rango</option>
+                            <option value="Soldado">Soldado</option>
+                            <option value="Cabo">Cabo</option>
+                            <option value="Sargento">Sargento</option>
+                            <option value="Subteniente">Subteniente</option>
+                            <option value="Teniente">Teniente</option>
+                            <option value="Capitán">Capitán</option>
+                            <option value="Mayor">Mayor</option>
+                            <option value="Teniente Coronel">Teniente Coronel</option>
+                            <option value="Coronel">Coronel</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit_unit">
+                            <i class="fas fa-building"></i> Unidad Militar *
+                        </label>
+                        <input type="text" id="edit_unit" name="unit" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit_visit_area">
+                            <i class="fas fa-map-marker-alt"></i> Área de Visita
+                        </label>
+                        <input type="text" id="edit_visit_area" name="visit_area">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit_entry_datetime">
+                            <i class="fas fa-calendar-alt"></i> Fecha/Hora de Ingreso
+                        </label>
+                        <input type="datetime-local" id="edit_entry_datetime" name="entry_datetime">
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="edit_purpose">
+                            <i class="fas fa-clipboard-list"></i> Propósito del Ingreso
+                        </label>
+                        <textarea id="edit_purpose" name="purpose" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit_digital_signature">
+                            <i class="fas fa-signature"></i> Firma Digital
+                        </label>
+                        <input type="text" id="edit_digital_signature" name="digital_signature" readonly>
+                        <button type="button" onclick="generateNewSignature()" class="generate-btn">
+                            <i class="fas fa-refresh"></i> Generar Nueva
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit_photo">
+                            <i class="fas fa-camera"></i> Fotografía Oficial
+                        </label>
+                        <input type="file" id="edit_photo" name="photo" accept="image/*" onchange="previewEditImage(this)">
+                        <img id="edit_photo_preview" style="display: none; max-width: 200px; margin-top: 10px;">
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="action-btn">
+                        <i class="fas fa-save"></i> ACTUALIZAR EXPEDIENTE
+                    </button>
+                    <button type="button" class="action-btn secondary" onclick="closeEditModal()">
+                        <i class="fas fa-times"></i> CANCELAR
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Security Level Indicator -->
+    <div class="security-level">
+        <div class="security-badge">
+            <i class="fas fa-lock"></i>
+        </div>
+        <div class="security-text">
+            <span>NIVEL DE SEGURIDAD</span>
+            <strong>CLASIFICADO</strong>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+        <div class="spinner"></div>
+        <p>Procesando...</p>
+    </div>
+
+    <script>
+        // Función para cerrar sesión
+        function logout() {
+            if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+                window.location.href = '/logout';
+            }
+        }
+
+        // Función para imprimir expediente
+        function printExpediente() {
+            window.print();
+        }
+
+        // Función para confirmar eliminación
+        function confirmDelete(recordId) {
+            if (confirm('¿Estás seguro de que deseas eliminar este expediente militar? Esta acción no se puede deshacer.')) {
+                deleteRecord(recordId);
+            }
+        }
+
+        // Función para eliminar registro
+        function deleteRecord(recordId) {
+            showLoading();
+            
+            fetch(`/delete_military_data/${recordId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideLoading();
+                if (data.success) {
+                    alert(data.message);
+                    window.location.href = '/dashboard';
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                hideLoading();
+                console.error('Error:', error);
+                alert('Error de conexión. Por favor intenta de nuevo.');
+            });
+        }
+
+        // Función para abrir modal de edición
+        function openEditModal() {
+            // Cargar datos actuales en el formulario
+            document.getElementById('edit_full_name').value = '{{ data.full_name or "" }}';
+            document.getElementById('edit_military_id').value = '{{ data.military_id or "" }}';
+            document.getElementById('edit_rank').value = '{{ data.rank or "" }}';
+            document.getElementById('edit_unit').value = '{{ data.unit or "" }}';
+            document.getElementById('edit_visit_area').value = '{{ data.visit_area or "" }}';
+            document.getElementById('edit_entry_datetime').value = '{{ data.entry_datetime or "" }}';
+            document.getElementById('edit_purpose').value = '{{ data.purpose or "" }}';
+            document.getElementById('edit_digital_signature').value = '{{ data.digital_signature or "" }}';
+            
+            // Mostrar imagen actual si existe
+            {% if data.photo_data %}
+            const preview = document.getElementById('edit_photo_preview');
+            preview.src = 'data:image/jpeg;base64,{{ data.photo_data }}';
+            preview.style.display = 'block';
+            {% endif %}
+            
+            // Configurar el formulario para actualización
+            const form = document.getElementById('editMilitaryForm');
+            form.action = '/update_military_data/{{ data.id }}';
+            
+            // Mostrar el modal
+            document.getElementById('editModal').style.display = 'block';
+        }
+
+        // Función para cerrar modal de edición
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        // Función para generar nueva firma digital
+        function generateNewSignature() {
+            const timestamp = Date.now();
+            const random = Math.random().toString(36).substring(2, 8).toUpperCase();
+            const signature = `MIL-${timestamp.toString().slice(-6)}-${random}`;
+            document.getElementById('edit_digital_signature').value = signature;
+        }
+
+        // Función para preview de imagen en edición
+        function previewEditImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('edit_photo_preview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Funciones de loading
+        function showLoading() {
+            document.getElementById('loadingIndicator').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingIndicator').style.display = 'none';
+        }
+
+        // Cerrar modal al hacer click fuera
+        document.getElementById('editModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEditModal();
+            }
+        });
+
+        // Validación del formulario de edición
+        document.getElementById('editMilitaryForm').addEventListener('submit', function(e) {
+            const requiredFields = ['edit_full_name', 'edit_military_id', 'edit_rank', 'edit_unit'];
+            let isValid = true;
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#dc3545';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '';
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                alert('Por favor completa todos los campos requeridos marcados con *');
+                return false;
+            }
+            
+            showLoading();
+        });
+    </script>
+
+    <script src="delete.js"></script>
+    <!-- Estilos adicionales para el modal -->
+    
+</body>
+</html>

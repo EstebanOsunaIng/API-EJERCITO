@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Consulta de Hojas de Vida{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>Consulta de Hojas de Vida</h1>
+
+  {% if all_data and all_data|length > 0 %}
+    <table class="table" border="1" cellpadding="8" cellspacing="0" style="width:100%; margin-top:1rem; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Cédula</th>
+          <th>Teléfono</th>
+          <th>Ciudad</th>
+          <th>Dirección</th>
+          <th>Barrio</th>
+          <th>Género</th>
+          <th>Edad</th>
+          <th>Correo</th>
+          <th>Profesión</th>
+          <th>Experiencia</th>
+          <th>Educación</th>
+          <th>Habilidades</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for person in all_data %}
+        <tr>
+          <td>{{ person.name }}</td>
+          <td>{{ person.surname }}</td>
+          <td>{{ person.id_number }}</td>
+          <td>{{ person.phone }}</td>
+          <td>{{ person.city }}</td>
+          <td>{{ person.address }}</td>
+          <td>{{ person.neighborhood }}</td>
+          <td>{{ person.gender }}</td>
+          <td>{{ person.age }}</td>
+          <td>{{ person.email }}</td>
+          <td>{{ person.profession }}</td>
+          <td>{{ person.experience }}</td>
+          <td>{{ person.education }}</td>
+          <td>{{ person.skills }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No hay hojas de vida registradas en la base de datos.</p>
+  {% endif %}
+
+  <div class="actions" style="margin-top:1rem;">
+    <a href="{{ url_for('dashboard') }}" class="btn">Volver al panel</a>
+  </div>
+</div>
+{% endblock %}
